@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gestor de tareas</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Gestor de tareas</h1>
+
+      <form action="{{ url_for('agregar') }}" method="post">
+        <input type="text" name="texto" placeholder="Nueva tarea" required>
+        <button type="submit">Agregar</button>
+      </form>
+
+      <ul class="list">
+        {% for tarea in tareas %}
+          <li class="item {% if tarea.hecho %}done{% endif %}">
+            <div class="left">
+              <span class="badge">#{{ tarea.id }}</span>
+              <span class="task">{{ tarea.texto }}</span>
+              {% if tarea.hecho %}
+                <span class="badge">Hecha</span>
+              {% else %}
+                <span class="badge">Pendiente</span>
+              {% endif %}
+            </div>
+
+            <div class="actions">
+              {% if not tarea.hecho %}
+                <a class="complete" href="{{ url_for('completar', tarea_id=tarea.id) }}">✓ Completar</a>
+              {% else %}
+                <span class="badge">✓</span>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <div class="footer">
+        Tip: si reinicias el servidor, las tareas se pierden (están en memoria).
+      </div>
+    </div>
+  </div>
+</body>
+</html>
